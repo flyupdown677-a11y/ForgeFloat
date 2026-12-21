@@ -23,7 +23,13 @@ No `:core-router`, no `:core-media`, no Ktor embedded server, and no OpenAI-comp
 8. `:core-web` — Native Gemini `googleSearch` + `urlContext` client (`GeminiNativeResearchClient`) plus SSRF-safe `WebToolsRepository`.
 9. `:core-agent` — Strict Hub-and-Spoke multi-agent orchestrator (`Main Manager` → isolated `modeler_3d`, `scripter_luau`, `ui_builder`, `qa_verifier`, `researcher`). Includes `ask_user`, `update_memory_card`, `get_archived_output`, and `saf_patch`. Zero `list_artifacts` / Nano Banana 3 dead fields.
 
+## Download & Install (APK)
+1. Download **`ForgeFloat-v0.1.0.apk`** from the latest public release:
+   https://github.com/flyupdown677-a11y/ForgeFloat/releases/latest
+2. Install on your Android device (Android 8.0+ / API 26+).
+3. Grant **Display over other apps** permission and optionally disable battery optimization so Android keeps the floating overlay alive over Rustudio.
+4. Open the **Models** tab to add one or more Gemini API keys (Account-First rotation across `gemini-helium`), then open the **MCP** tab to connect **Rustudio** (`http://127.0.0.1:44755/mcp`) and optionally **Google Stitch** (`X-Goog-Api-Key`).
+
 ## First-Run Notes
-- Build environment in this workspace: OpenJDK 21 + Android SDK (`android-37.0`, `build-tools 36.0.0 / 37.0.0`).
-- `gradle.properties` and `local.properties` are already configured for this machine.
-- On first build in Android Studio (or Gradle), verify `compileSdk` matches your installed SDK (`37` vs `37.1`) and add your Gemini API key(s) + Stitch API key inside the app's **Models** and **MCP Hub** tabs.
+- Build environment: OpenJDK 21 + Gradle 9.6.0 + GitHub Actions CI (`.github/workflows/build-apk.yml`).
+- Local `local.properties` is excluded from Git; CI builds and publishes `ForgeFloat-v0.1.0.apk` automatically.
