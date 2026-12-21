@@ -494,7 +494,7 @@ private fun FloatingCommandPanel(
             IconButton(
                 onClick = {
                     val clip = pasteClipboard()
-                    if (clip.isNotBlank()) input = if (input.isBlank()) clip else "$input\n$clip"
+                    if (clip.isNotBlank()) onInputChange(if (input.isBlank()) clip else "$input\n$clip")
                 },
                 modifier = Modifier.size(38.dp)
             ) {

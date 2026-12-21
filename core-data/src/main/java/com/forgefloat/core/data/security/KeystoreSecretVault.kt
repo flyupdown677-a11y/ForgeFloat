@@ -25,7 +25,7 @@ class KeystoreSecretVault @Inject constructor(
 ) {
     private val alias = "forgefloat_aes_master_key"
 
-    suspend fun putSecret(key: String, plaintext: String) = withContext(Dispatchers.IO) {
+    suspend fun putSecret(key: String, plaintext: String): Unit = withContext(Dispatchers.IO) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
         val iv = cipher.iv
