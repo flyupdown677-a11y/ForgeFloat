@@ -76,7 +76,7 @@ class WebToolsRepository @Inject constructor(
 
         runCatching {
             http.newCall(req).execute().use { res ->
-                if (!res.isSuccessful) return@withContext "HTTP ${res.code} fetching $host"
+                if (!res.isSuccessful) return@use "HTTP ${res.code} fetching $host"
                 val contentType = res.header("Content-Type").orEmpty().lowercase()
                 val body = res.body.string()
                 val text = if ("html" in contentType || body.trimStart().startsWith("<")) {
@@ -104,10 +104,10 @@ class WebToolsRepository @Inject constructor(
             .build()
         return runCatching {
             http.newCall(req).execute().use { res ->
-                if (!res.isSuccessful) return@withContext "Search HTTP ${res.code}"
+                if (!res.isSuccessful) return@use "Search HTTP ${res.code}"
                 val root = json.parseToJsonElement(res.body.string()).jsonObject
                 val items = root["web"]?.jsonObject?.get("results")?.jsonArray.orEmpty()
-                if (items.isEmpty()) return@withContext "No results for '$query'."
+                if (items.isEmpty()) return@use "No results for '$query'."
                 val formatted = items.joinToString("\n\n") { el ->
                     val o = el.jsonObject
                     val title = o["title"]?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -144,9 +144,9 @@ class WebToolsRepository @Inject constructor(
             .build()
         return runCatching {
             http.newCall(req).execute().use { res ->
-                if (!res.isSuccessful) return@withContext "Grounded search HTTP ${res.code} (add a Brave Search key for free-tier search)."
+                if (!res.isSuccessful) return@use "Grounded search HTTP ${res.code} (add a Brave Search key for free-tier search)."
                 val root = json.parseToJsonElement(res.body.string()).jsonObject
-                val cand = root["candidates"]?.jsonArray?.firstOrNull()?.jsonObject ?: return@withContext "No search output."
+                val cand = root["candidates"]?.jsonArray?.firstOrNull()?.jsonObject ?: return@use "No search output."
                 val text = cand["content"]?.jsonObject?.get("parts")?.jsonArray
                     ?.mapNotNull { it.jsonObject["text"]?.jsonPrimitive?.contentOrNull }
                     ?.joinToString("\n").orEmpty()
