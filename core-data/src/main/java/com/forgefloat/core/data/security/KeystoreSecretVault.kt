@@ -80,7 +80,7 @@ class KeystoreSecretVault @Inject constructor(
 
         const val KEY_GEMINI_PRIMARY = "gemini_api_key_primary"
         const val KEY_GEMINI_BACKUP_PROJECT = "gemini_api_key_backup_project"
-        const val KEY_OPENROUTER_BACKUP = "openrouter_api_key_backup"
+        const val KEY_STITCH_API = "stitch_api_key"
         const val KEY_SEARCH_API = "web_search_api_key"
     }
 }

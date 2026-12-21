@@ -48,7 +48,7 @@ class DefaultSeeder @Inject constructor(
                     readOnlyMode = false,
                     requireWriteApproval = true,
                     authHeaderName = "Authorization",
-                    authValuePrefix = "Bearer "
+                    authHeaderPrefix = "Bearer "
                 )
             )
         }
@@ -64,7 +64,7 @@ class DefaultSeeder @Inject constructor(
                     readOnlyMode = false,
                     requireWriteApproval = true,
                     authHeaderName = "X-Goog-Api-Key",
-                    authValuePrefix = "",
+                    authHeaderPrefix = "",
                     secretKeyAlias = KeystoreSecretVault.KEY_STITCH_API
                 )
             )
