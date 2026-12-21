@@ -45,7 +45,7 @@ jobs:
 
       - name: Build Debug APK & Run Unit Tests
         run: |
-          gradle --no-daemon --stacktrace :app:assembleDebug testDebugUnitTest
+          gradle --no-daemon --continue --stacktrace :app:assembleDebug testDebugUnitTest
 
       - name: Copy APK artifact
         run: |
