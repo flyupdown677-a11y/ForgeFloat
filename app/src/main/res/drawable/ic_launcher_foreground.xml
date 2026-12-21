@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized ForgeFloat lightning/prism mark -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M60,22L32,58h20l-4,28l28,-36H56L60,22z" />
+    <path
+        android:fillColor="#6366F1"
+        android:fillAlpha="0.55"
+        android:pathData="M60,22L56,50h20L48,86l12,-28H40L60,22z" />
+</vector>

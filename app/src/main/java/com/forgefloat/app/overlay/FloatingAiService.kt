@@ -154,7 +154,7 @@ class FloatingAiService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val notification: Notification = NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(android.R.drawable.ic_menu_compass)
+            .setSmallIcon(com.forgefloat.app.R.drawable.ic_stat_forgefloat)
             .setContentTitle("ForgeFloat active")
             .setContentText("Floating AI ready for Rustudio")
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopIntent)

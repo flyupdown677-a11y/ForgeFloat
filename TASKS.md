@@ -1,7 +1,7 @@
 # ForgeFloat Build & Release Tasks
 
-- [ ] 1. Initialize Git repository, `.gitignore`, `DECISIONS.md`, and initial commit
-- [ ] 2. Audit and fix Android resources, launcher icon, `AndroidManifest.xml`, and Room schema config across all 9 modules
+- [x] 1. Initialize Git repository, `.gitignore`, `DECISIONS.md`, and initial commit
+- [x] 2. Audit and fix Android resources, launcher icon, `AndroidManifest.xml`, and Room schema config across all 9 modules
 - [ ] 3. Audit all Kotlin files across `:core-data`, `:core-gemini`, `:core-memory`, `:core-mcp`, `:core-skills`, `:core-web`, `:core-ui`, `:core-agent`, `:app` for cross-module signature mismatches, missing imports, or extraction artifacts
 - [ ] 4. Verify dependency versions (`gradle/libs.versions.toml`) and configure Gradle 9.x wrapper + GitHub Actions CI workflow (`.github/workflows/build-apk.yml`)
 - [ ] 5. Create public GitHub repository `flyupdown677-a11y/ForgeFloat` and push code
