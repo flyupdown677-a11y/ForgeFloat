@@ -19,21 +19,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK platform & build-tools
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "build-tools;36.0.0" || true
-          sdkmanager "build-tools;37.0.0" || true
-          sdkmanager "platforms;android-37.1" || sdkmanager "platforms;android-37.0" || sdkmanager "platforms;android-37" || true
-          ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKM="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager | sort -V | tail -n 1)"
+          echo "Using sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --list | grep -E "platforms;android-37|build-tools;37" || true
+          "$SDKM" "platform-tools" "build-tools;36.0.0" || true
+          "$SDKM" "build-tools;37.0.0" || true
+          "$SDKM" "platforms;android-37.1" || "$SDKM" "platforms;android-37.0" || "$SDKM" "platforms;android-37" || true
+          ls -la "$SDK_ROOT/platforms" "$SDK_ROOT/build-tools"
 
       - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
