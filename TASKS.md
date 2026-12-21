@@ -7,4 +7,4 @@
 - [x] 5. Create public GitHub repository `flyupdown677-a11y/ForgeFloat` and push code
 - [x] 6. Run GitHub Actions APK build (`assembleDebug` + unit tests), monitor logs, fix any compile/resource/Hilt/KSP/Compose errors, and re-run until CI succeeds 100%
 - [x] 7. Publish public GitHub Release (`v0.1.0`) with the built installable APK attached and update `README.md` with download/install instructions
-- [ ] 8. Final verification of public repo visibility, release asset download availability, clean git status, and documentation
+- [x] 8. Final verification of public repo visibility, release asset download availability, clean git status, and documentation
