@@ -26,7 +26,7 @@ data class TokenBudgetPreset(
         val BALANCED = TokenBudgetPreset(
             id = "balanced",
             label = "Balanced",
-            primaryModel = "gemini-3.8-flash",
+            primaryModel = "gemini-helium",
             compactTriggerTokens = 10_000,
             verbatimTailTurns = 6,
             toolOutputFullTurns = 2,
@@ -35,7 +35,7 @@ data class TokenBudgetPreset(
         val DEEP = TokenBudgetPreset(
             id = "deep",
             label = "Deep Build",
-            primaryModel = "gemini-3.8-flash",
+            primaryModel = "gemini-helium",
             compactTriggerTokens = 20_000,
             verbatimTailTurns = 10,
             toolOutputFullTurns = 3,

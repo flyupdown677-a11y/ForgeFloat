@@ -7,12 +7,14 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
-enum class ThinkingLevel { LOW, MEDIUM, HIGH }
+enum class ThinkingLevel { MINIMAL, LOW, MEDIUM, HIGH, XHIGH }
 
 data class ModelCapabilityProfile(
     val modelId: String,
     val supportsThinkingLevel: Boolean = true,
-    val allowsThinkingBudget: Boolean = false, // FALSE on Gemini 4 (causes 400!)
+    val supportsMinimalAndXHigh: Boolean = false,
+    val allowsThinkingBudget: Boolean = false, // FALSE on Gemini 4 & Helium (causes 400!)
+    val supportsExplicitCaching: Boolean = false,
     val sendsSamplingParams: Boolean = false,  // Gemini 3.8+ / 4 ignore or reject temp/topP/topK
     val requiresThoughtSignature: Boolean = true,
     val requiresFunctionResponseId: Boolean = true,
@@ -20,41 +22,61 @@ data class ModelCapabilityProfile(
     val safeInputTokenBudget: Int = 900_000,
     val supportsGoogleSearchTool: Boolean = true
 ) {
+    /** Safely down-clamps MINIMAL/XHIGH on fallback models that only accept LOW/MEDIUM/HIGH. */
+    fun clampThinkingLevel(requested: ThinkingLevel): ThinkingLevel =
+        if (supportsMinimalAndXHigh) requested
+        else when (requested) {
+            ThinkingLevel.MINIMAL -> ThinkingLevel.LOW
+            ThinkingLevel.XHIGH -> ThinkingLevel.HIGH
+            else -> requested
+        }
+
     companion object {
         fun forModel(modelId: String): ModelCapabilityProfile {
             val id = modelId.lowercase()
             return when {
+                id == "gemini-helium" || id.startsWith("gemini-helium-") -> ModelCapabilityProfile(
+                    modelId = modelId,
+                    supportsThinkingLevel = true,
+                    supportsMinimalAndXHigh = true,
+                    allowsThinkingBudget = false,
+                    supportsExplicitCaching = false,
+                    sendsSamplingParams = false,
+                    defaultMaxOutputTokens = 65_536 // Helium native 64K default
+                )
                 id.startsWith("gemini-4") -> ModelCapabilityProfile(
                     modelId = modelId,
                     supportsThinkingLevel = true,
+                    supportsMinimalAndXHigh = false,
                     allowsThinkingBudget = false,
+                    supportsExplicitCaching = false,
                     sendsSamplingParams = false,
-                    requiresThoughtSignature = true,
-                    requiresFunctionResponseId = true,
-                    defaultMaxOutputTokens = 16_384
+                    defaultMaxOutputTokens = 65_536
                 )
                 id.startsWith("gemini-3.5-flash-lite") -> ModelCapabilityProfile(
                     modelId = modelId,
                     supportsThinkingLevel = true,
+                    supportsMinimalAndXHigh = false,
                     allowsThinkingBudget = false,
+                    supportsExplicitCaching = false,
                     sendsSamplingParams = false,
-                    requiresThoughtSignature = true,
-                    requiresFunctionResponseId = true,
-                    defaultMaxOutputTokens = 12_288
+                    defaultMaxOutputTokens = 16_384
                 )
                 id.startsWith("gemini-3") -> ModelCapabilityProfile(
                     modelId = modelId,
                     supportsThinkingLevel = true,
-                    allowsThinkingBudget = false, // Prefer thinkingLevel on all 3.x
+                    supportsMinimalAndXHigh = false,
+                    allowsThinkingBudget = false,
+                    supportsExplicitCaching = false,
                     sendsSamplingParams = false,
-                    requiresThoughtSignature = true,
-                    requiresFunctionResponseId = true,
                     defaultMaxOutputTokens = 16_384
                 )
                 else -> ModelCapabilityProfile(
                     modelId = modelId,
                     supportsThinkingLevel = false,
+                    supportsMinimalAndXHigh = false,
                     allowsThinkingBudget = true,
+                    supportsExplicitCaching = true,
                     sendsSamplingParams = true,
                     requiresThoughtSignature = false,
                     requiresFunctionResponseId = false,
@@ -64,8 +86,10 @@ data class ModelCapabilityProfile(
         }
 
         val DEFAULT_CHAIN = listOf(
-            "gemini-3.8-flash",
-            "gemini-3.5-flash-lite"
+            "gemini-helium",          // Primary: fastest flagship coding model
+            "gemini-3.8-flash",       // Fallback #1: separate quota bucket
+            "gemini-4-hydrogen",      // Fallback #2: separate quota bucket
+            "gemini-3.5-flash-lite"   // Fallback #3: 500 RPD free / ultra-cheap workhorse
         )
     }
 }

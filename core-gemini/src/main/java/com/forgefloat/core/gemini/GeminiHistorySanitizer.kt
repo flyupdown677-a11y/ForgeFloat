@@ -43,7 +43,10 @@ class GeminiHistorySanitizer @Inject constructor(
                 })
             }
 
-            if (cachedContentName != null && PayloadPatch.DROP_CACHED_CONTENT_ID !in patches) {
+            if (cachedContentName != null &&
+                profile.supportsExplicitCaching &&
+                PayloadPatch.DROP_CACHED_CONTENT_ID !in patches
+            ) {
                 put("cachedContent", cachedContentName)
             }
 
@@ -65,7 +68,7 @@ class GeminiHistorySanitizer @Inject constructor(
                 if (PayloadPatch.STRIP_UNSUPPORTED_PARAMS !in patches) {
                     if (profile.supportsThinkingLevel) {
                         put("thinkingConfig", buildJsonObject {
-                            put("thinkingLevel", thinkingLevel.name)
+                            put("thinkingLevel", profile.clampThinkingLevel(thinkingLevel).name)
                         })
                     }
                     if (profile.sendsSamplingParams) {
